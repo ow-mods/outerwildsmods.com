@@ -18,6 +18,7 @@ export const modFromDatabase = (modFromDatabase: ModFromDatabase): Mod => {
 		imageUrl,
 		openGraphImageUrl,
 		formattedDownloadCount: formatNumber(modFromDatabase.downloadCount),
+		formattedInstallCount: formatNumber(modFromDatabase.installCount),
 		rawContentUrl,
 		tags: modFromDatabase.tags.length > 0 ? modFromDatabase.tags : ['untagged'],
 	};

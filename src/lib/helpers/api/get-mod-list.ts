@@ -6,6 +6,7 @@ export interface Mod extends ModFromDatabase {
 	imageUrl: string | null;
 	openGraphImageUrl: string | null;
 	formattedDownloadCount: string;
+	formattedInstallCount: string;
 	rawContentUrl: string | null;
 }
 

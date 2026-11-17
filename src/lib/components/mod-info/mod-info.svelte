@@ -110,6 +110,12 @@
 			<a class="link" href="/mods/{mod.slug}/downloads/">
 				📈 {mod.formattedDownloadCount} downloads
 			</a>
+			<a
+				class="link"
+				href="https://events.raicuparta.com/ow-mod-man?prop=mod_unique_name&value={mod.uniqueName}"
+			>
+				📊 {mod.formattedInstallCount} monthly installs
+			</a>
 			<a class="link" href={mod.downloadUrl}>
 				🗃️ Download zip ({mod.version})
 			</a>
