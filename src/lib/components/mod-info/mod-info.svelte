@@ -114,7 +114,7 @@
 				class="link"
 				href="https://events.raicuparta.com/ow-mod-man?prop=mod_unique_name&value={mod.uniqueName}"
 			>
-				📊 {mod.formattedInstallCount} monthly installs
+				📊 {mod.formattedInstallCountWithRequired} monthly installs
 			</a>
 			<a class="link" href={mod.downloadUrl}>
 				🗃️ Download zip ({mod.version})

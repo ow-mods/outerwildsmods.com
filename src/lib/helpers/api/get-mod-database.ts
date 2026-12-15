@@ -9,6 +9,7 @@ export type ModFromDatabase = {
 	repo: string;
 	downloadUrl: string;
 	downloadCount: number;
+	monthlyInstallCountWithRequired: number;
 	installCount: number; // Actually monthly install count.
 	weeklyInstallCount: number;
 	latestReleaseDate: string;
