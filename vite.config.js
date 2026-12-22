@@ -19,6 +19,9 @@ const config = {
 			},
 		}),
 	],
+	server: {
+		allowedHosts: ['.trycloudflare.com'],
+	},
 	define: {
 		IS_WINTER: month >= 11 || month <= 1,
 	},
