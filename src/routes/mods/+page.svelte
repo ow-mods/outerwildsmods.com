@@ -23,7 +23,5 @@
 	imageWidth={256}
 	imageHeight={256}
 >
-	<PageSection title="Available mods" id="mods">
-		<ModGrid {mods} {tagList} />
-	</PageSection>
+	<ModGrid {mods} {tagList} />
 </PageContainer>

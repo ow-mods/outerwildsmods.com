@@ -112,9 +112,9 @@
 	};
 
 	const setTagState = (tag: string, state: TagState) => {
-		const { [tag]: _DLC_TAGtoggledTag, ...currentTagStates } = tagStates;
+		const { [tag]: _previousState, ...currentTagStates } = tagStates;
 
-		currentTagStates[tag] = state;
+		if (state !== undefined) currentTagStates[tag] = state;
 
 		tagStates = currentTagStates;
 		tagAllowList = [];
