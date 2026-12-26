@@ -1,10 +1,4 @@
 <script lang="ts">
-	const copyElementText = ({ currentTarget }: { currentTarget: HTMLElement }) => {
-		navigator.clipboard.writeText(currentTarget.innerText);
-		clicked = true;
-		setTimeout(() => (clicked = false), 500);
-	};
-
 	interface Props {
 		clicked?: boolean;
 		title?: string;
@@ -12,25 +6,32 @@
 	}
 
 	let { clicked = $bindable(false), title = '', children }: Props = $props();
+
+	let snippet: HTMLDivElement;
+
+	const copyText = () => {
+		navigator.clipboard.writeText(snippet.innerText);
+		clicked = true;
+		setTimeout(() => (clicked = false), 500);
+	};
 </script>
 
 <div>
-	<div class="flex justify-between items-end">
+	<div class="flex justify-between items-end gap-2">
 		<span>{title}</span>
-		<span class="text-xs opacity-50" class:opacity-100={clicked}>(click text to copy)</span>
+		<button
+			class="button link hover:bg-background bg-dark justify-center gap-1 px-2 py-0.5 text-xs"
+			onclick={copyText}
+			aria-label="Copy code snippet to clipboard"
+		>
+			<span>{clicked ? '✅' : '📋'}</span>
+			<span>Copy</span>
+		</button>
 	</div>
-	<button
-		class="text-xs text-light bg-darker opacity-60 p-1 rounded cursor-pointer break-words block whitespace-pre-wrap text-left w-full font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
-		title="Mod install badge - Click to copy"
-		onclick={copyElementText}
-		aria-label="Copy code snippet to clipboard"
-		onkeydown={(event) => {
-			if (event.key === 'Enter' || event.key === ' ') {
-				event.preventDefault();
-				copyElementText(event);
-			}
-		}}
+	<div
+		bind:this={snippet}
+		class="text-xs text-light bg-darker opacity-60 p-1 rounded break-words block whitespace-pre-wrap text-left w-full font-mono select-text"
 	>
 		{@render children?.()}
-	</button>
+	</div>
 </div>
