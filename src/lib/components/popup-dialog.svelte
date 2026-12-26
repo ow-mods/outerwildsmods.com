@@ -32,8 +32,9 @@
 
 {#if isOpen && !navigating.to}
 	<div
-		onclick={onClose}
-		onkeydown={onClose}
+		onclick={(event) => {
+			if (event.target === event.currentTarget) onClose();
+		}}
 		class="bg-black/50 w-full h-full z-50 top-0 left-0 fixed flex items-center justify-center p-4"
 		role="presentation"
 	>
