@@ -8,7 +8,6 @@
 		imageUrl?: string | undefined | null;
 		imageWidth?: number | undefined;
 		imageHeight?: number | undefined;
-		discordEmbedJson?: string | undefined;
 		children?: import('svelte').Snippet;
 	}
 
@@ -18,7 +17,6 @@
 		imageUrl = undefined,
 		imageWidth = undefined,
 		imageHeight = undefined,
-		discordEmbedJson = undefined,
 		children,
 	}: Props = $props();
 
@@ -47,9 +45,6 @@
 		{#if imageHeight}
 			<meta property="og:image:height" content="{imageHeight}px" />
 		{/if}
-	{/if}
-	{#if discordEmbedJson}
-		{@html `<script id="discord:component-embed" type="application/json">${discordEmbedJson}</script>`}
 	{/if}
 </svelte:head>
 
