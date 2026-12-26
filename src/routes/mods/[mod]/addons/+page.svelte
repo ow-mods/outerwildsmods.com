@@ -22,6 +22,7 @@
 	imageUrl={getModPreviewImageUrl(mod)}
 	imageWidth={listedImageSize.width}
 	imageHeight={listedImageSize.height}
+	maxWidthClass="max-w-[1260px]"
 >
 	<ModCard {mod} />
 	<PageSection title="Mods related to {mod.name}" id="related-mods-{mod.uniqueName}">

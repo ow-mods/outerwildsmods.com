@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Mod } from '#lib/helpers/api/get-mod-list';
-	import TagToggle from '../tag-toggle.svelte';
+	import TagPill from '../tag-pill.svelte';
 	import ModImage from './mod-image.svelte';
 
 	interface Props {
@@ -23,7 +23,7 @@
 		</span>
 		<div class="absolute left-0 bottom-0 p-1 flex flex-wrap gap-1 pointer-events-none">
 			{#each mod.tags as tag}
-				<TagToggle>{tag}</TagToggle>
+				<TagPill>{tag}</TagPill>
 			{/each}
 		</div>
 	{/if}

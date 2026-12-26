@@ -22,6 +22,7 @@
 	imageUrl="{websiteUrl}/images/opengraph.webp"
 	imageWidth={256}
 	imageHeight={256}
+	maxWidthClass="max-w-[1260px]"
 >
 	<ModGrid {mods} {tagList} />
 </PageContainer>

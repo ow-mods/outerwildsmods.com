@@ -26,6 +26,7 @@
 	imageUrl="{websiteUrl}/images/alpha.webp"
 	imageWidth={700}
 	imageHeight={400}
+	maxWidthClass="max-w-[1260px]"
 >
 	<PageSection title="Outer Wilds Alpha" id="alpha" isNarrow>
 		<PageSectionColumns>

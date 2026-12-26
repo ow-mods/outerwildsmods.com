@@ -13,6 +13,9 @@
 	.input {
 		@apply bg-dark p-1 rounded h-7;
 	}
+	.hoverable {
+		@apply bg-dark hover:bg-background hover:brightness-125 active:brightness-75 cursor-pointer;
+	}
 }
 
 /* Rendered mod readme */

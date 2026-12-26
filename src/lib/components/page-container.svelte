@@ -8,6 +8,7 @@
 		imageUrl?: string | undefined | null;
 		imageWidth?: number | undefined;
 		imageHeight?: number | undefined;
+		maxWidthClass?: string;
 		children?: import('svelte').Snippet;
 	}
 
@@ -17,6 +18,7 @@
 		imageUrl = undefined,
 		imageWidth = undefined,
 		imageHeight = undefined,
+		maxWidthClass = 'max-w-screen-lg',
 		children,
 	}: Props = $props();
 
@@ -48,6 +50,6 @@
 	{/if}
 </svelte:head>
 
-<div class="max-w-screen-lg p-4 mx-auto">
+<div class="{maxWidthClass} p-4 mx-auto">
 	{@render children?.()}
 </div>

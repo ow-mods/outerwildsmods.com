@@ -100,15 +100,11 @@
 			.replace(/[\u0300-\u036f]/g, ''); // Remove the diacritic part (è => e)
 
 	const onToggleTag = (tag: string) => {
-		let toggledTag = tagStates[tag];
+		setTagState(tag, tagStates[tag] === undefined ? 'included' : undefined);
+	};
 
-		if (toggledTag === undefined) {
-			setTagState(tag, 'included');
-		} else if (toggledTag === 'included') {
-			setTagState(tag, 'excluded');
-		} else {
-			setTagState(tag, undefined);
-		}
+	const onExcludeTag = (tag: string) => {
+		setTagState(tag, 'excluded');
 	};
 
 	const setTagState = (tag: string, state: TagState) => {
@@ -134,6 +130,9 @@
 		}
 		goto(url.href, { reset: false });
 	};
+
+	let filtersOpen = $state(false);
+	const hasActiveFilters = $derived(filter !== '' || Object.keys(tagStates).length > 0);
 
 	const onClearTags = () => {
 		const url = new URL(page.url.href);
@@ -175,58 +174,74 @@
 	}
 </script>
 
+{#snippet grid()}
+	<div class="grid grid-cols-1 gap-2 xs:grid-cols-2 lg:grid-cols-3">
+		{#each filteredMods as mod, index (mod.uniqueName)}
+			<ModCard lazy={index > 3} {mod} {showDetails} />
+		{/each}
+	</div>
+{/snippet}
+
 {#if allowFiltering}
-	<div class="flex gap-2 mb-2 items-center flex-wrap text-sm">
-		<select
-			aria-label="Sort by"
-			class="input w-60"
-			value={selectedSortOrderId}
-			onchange={(event) => {
-				if (!event || !event.currentTarget) return;
-				setSortOrder(event.currentTarget.value);
-			}}
+	<div class="flex flex-col md:flex-row gap-3 items-start">
+		<button
+			class="button hoverable w-full justify-between md:hidden"
+			aria-expanded={filtersOpen}
+			onclick={() => (filtersOpen = !filtersOpen)}
 		>
-			<option hidden value={selectedSortOrderId}>
-				Sort by: {sortOrders[selectedSortOrderId].title}
-			</option>
-			{#each Object.entries(sortOrders) as [sortOrderId, sortOrder]}
-				{#if sortOrderId !== selectedSortOrderId}
-					<option value={sortOrderId}>{sortOrder.title}</option>
-				{/if}
-			{/each}
-		</select>
-		<div class="relative flex">
-			<input
-				class="input px-2 flex-1 h-7 placeholder:grayscale"
-				bind:value={filter}
-				placeholder="Search 🔎"
-			/>
-			{#if filter}
-				<button
-					class="absolute right-1 top-1 p-1 leading-none text-xs grayscale bg-dark"
-					onclick={() => (filter = '')}
-				>
-					❌
-				</button>
-			{/if}
-		</div>
-		<div>
-			<CheckboxInput bind:checked={showDetails}>Show details</CheckboxInput>
-		</div>
-		<!-- Relevant for mod addon pages and alpha mods list, only show the checkbox if there are actually mods displayed that require the DLC -->
-		{#if mods.some((x) => x.tags.includes(DLC_TAG))}
+			<span>⚙️ Settings{#if hasActiveFilters}<span class="text-accent ml-1" aria-hidden="true">*</span>{/if}</span>
+			<span class="text-xs" class:rotate-180={filtersOpen} aria-hidden="true">▾</span>
+		</button>
+		<aside
+			class="w-full md:w-56 md:shrink-0 text-sm flex-col gap-2 {filtersOpen ? 'flex' : 'hidden'} md:flex md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:overflow-y-auto"
+		>
 			<div>
-				<CheckboxInput bind:checked={getHideDlc, setHideDlc}>Hide DLC mods</CheckboxInput>
+				{filteredMods.length} results
 			</div>
-		{/if}
-		<div>
-			{filteredMods.length} results
+			<div class="relative flex">
+				<input
+					class="input px-2 flex-1 h-7 placeholder:grayscale"
+					bind:value={filter}
+					placeholder="Search 🔎"
+				/>
+				{#if filter}
+					<button
+						class="hoverable absolute right-1 top-1 p-1 leading-none text-xs grayscale rounded"
+						onclick={() => (filter = '')}
+					>
+						❌
+					</button>
+				{/if}
+			</div>
+			<select
+				aria-label="Sort by"
+				class="input w-full"
+				value={selectedSortOrderId}
+				onchange={(event) => {
+					if (!event || !event.currentTarget) return;
+					setSortOrder(event.currentTarget.value);
+				}}
+			>
+				<option hidden value={selectedSortOrderId}>
+					Sort by: {sortOrders[selectedSortOrderId].title}
+				</option>
+				{#each Object.entries(sortOrders) as [sortOrderId, sortOrder]}
+					{#if sortOrderId !== selectedSortOrderId}
+						<option value={sortOrderId}>{sortOrder.title}</option>
+					{/if}
+				{/each}
+			</select>
+			<CheckboxInput bind:checked={showDetails}>Show details</CheckboxInput>
+			<!-- Relevant for mod addon pages and alpha mods list, only show the checkbox if there are actually mods displayed that require the DLC -->
+			{#if mods.some((x) => x.tags.includes(DLC_TAG))}
+				<CheckboxInput bind:checked={getHideDlc, setHideDlc}>Hide DLC mods</CheckboxInput>
+			{/if}
+			<TagsSelector {tagStates} {onToggleTag} {onExcludeTag} onClear={onClearTags} {tags} />
+		</aside>
+		<div class="flex-1 min-w-0 w-full">
+			{@render grid()}
 		</div>
 	</div>
+{:else}
+	{@render grid()}
 {/if}
-<TagsSelector {tagStates} {onToggleTag} onClear={onClearTags} {tags} />
-<div class="grid grid-cols-1 gap-2 xs:grid-cols-2 md:grid-cols-3">
-	{#each filteredMods as mod, index (mod.uniqueName)}
-		<ModCard lazy={index > 3} {mod} {showDetails} />
-	{/each}
-</div>

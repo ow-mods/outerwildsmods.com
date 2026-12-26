@@ -20,7 +20,7 @@
 	<div class="flex justify-between items-end gap-2">
 		<span>{title}</span>
 		<button
-			class="button link hover:bg-background bg-dark justify-center gap-1 px-2 py-0.5 text-xs"
+			class="button link hoverable justify-center gap-1 px-2 py-0.5 text-xs"
 			onclick={copyText}
 			aria-label="Copy code snippet to clipboard"
 		>

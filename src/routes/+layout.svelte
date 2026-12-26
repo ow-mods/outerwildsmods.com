@@ -26,7 +26,7 @@
 <Analytics />
 <ModInstallDialog />
 <Header />
-<main class="bg-background overflow-hidden highlight" data-sveltekit-preload-data="hover">
+<main class="bg-background overflow-clip highlight" data-sveltekit-preload-data="hover">
 	<span
 		class:opacity-20={isPageNavigation}
 		class:pointer-events-none={isPageNavigation}
