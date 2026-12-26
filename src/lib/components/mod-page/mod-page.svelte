@@ -42,7 +42,7 @@
 
 <PageContainer
 	title={mod.name}
-	description="{mod.description} (by {mod.authorDisplay ?? mod.author})"
+	description="{mod.description} (by @{mod.author})"
 	imageUrl={mod.openGraphImageUrl ?? mod.imageUrl}
 	imageWidth={listedImageSize.width}
 	imageHeight={listedImageSize.height}

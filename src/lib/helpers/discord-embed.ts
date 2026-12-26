@@ -10,7 +10,7 @@ const serialize = (payload: unknown) => JSON.stringify(payload).replaceAll('<', 
 const buildPayload = (mod: Mod, description: string) => {
 	const iconUrl = mod.imageUrl;
 	const bannerUrl = mod.openGraphImageUrl ?? mod.imageUrl;
-	const modUrl = `${websiteUrl}/mods/${mod.slug}/`;
+	const modUrl = `${websiteUrl}/mods/${mod.uniqueName}/`;
 
     const updatedDate = new Date(mod.repoUpdatedAt);
     const updated = Number.isNaN(updatedDate.getTime())
@@ -22,12 +22,9 @@ const buildPayload = (mod: Mod, description: string) => {
                 timeZone: 'UTC',
             })}`;
 
-    let NAMETOUSE = mod.authorDisplay
-    if (mod.authorDisplay == undefined) NAMETOUSE = mod.author
-
     const title = {
         type: 10,
-        content: `# [${mod.name.replaceAll(/[[\]]/g, '')}](${modUrl})\n*by ${NAMETOUSE}*`,
+        content: `# ${mod.name}\n*by ${mod.authorDisplay}*`,
     };
 
 	return {
@@ -35,13 +32,15 @@ const buildPayload = (mod: Mod, description: string) => {
 			type: 17,
 			accent_color: 0xe8742a,
 			components: [
-				title,
+				iconUrl
+					? { type: 9, components: [title], accessory: { type: 11, media: { url: iconUrl } } }
+					: title,
 
 				{ type: 10, content: description },
 
 				{
 					type: 10,
-					content: `📥 **${mod.formattedDownloadCount}** downloads · 🛠️ **${mod.formattedInstallCountWithRequired}** monthly installs`,
+					content: `📥 **${mod.formattedDownloadCount}** downloads · 🛠️ **${mod.formattedInstallCountWithRequired}** monthly installs${updated}`,
 				},
 
 				...(bannerUrl ? [{ type: 12, items: [{ media: { url: bannerUrl } }] }] : []),
@@ -51,9 +50,13 @@ const buildPayload = (mod: Mod, description: string) => {
 				{
 					type: 1,
 					components: [
-						{ type: 2, style: 5, label: 'Source Code', url: mod.repo, emoji: { name: '💻' } },
+						{ type: 2, style: 5, label: 'View mod page', url: modUrl, emoji: { name: '🪐' } },
+						{ type: 2, style: 5, label: 'Download', url: mod.downloadUrl, emoji: { name: '⬇️' } },
+						{ type: 2, style: 5, label: 'Source', url: `https://github.com/${mod.repo}`, emoji: { name: '💻' } },
 					],
 				},
+
+				{ type: 10, content: '*Outer Wilds Mods*' },
 			],
 		},
 	};
