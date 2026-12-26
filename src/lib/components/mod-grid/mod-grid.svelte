@@ -185,7 +185,7 @@
 {#if allowFiltering}
 	<div class="flex flex-col md:flex-row gap-3 items-start">
 		<button
-			class="button hoverable w-full justify-between md:hidden"
+			class="button hoverable sticky top-2 z-10 w-full justify-between md:hidden"
 			aria-expanded={filtersOpen}
 			onclick={() => (filtersOpen = !filtersOpen)}
 		>
@@ -193,7 +193,7 @@
 			<span class="text-xs" class:rotate-180={filtersOpen} aria-hidden="true">▾</span>
 		</button>
 		<aside
-			class="w-full md:w-56 md:shrink-0 text-sm flex-col gap-2 {filtersOpen ? 'flex' : 'hidden'} md:flex md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:overflow-y-auto"
+			class="w-full md:w-56 md:shrink-0 text-sm flex-col gap-2 {filtersOpen ? 'flex' : 'hidden'} sticky top-14 z-10 max-h-[calc(100vh-4rem)] overflow-y-auto bg-background md:flex md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:overflow-y-auto md:bg-transparent"
 		>
 			<div>
 				{filteredMods.length} results
