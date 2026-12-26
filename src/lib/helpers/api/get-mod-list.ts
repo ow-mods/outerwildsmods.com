@@ -1,6 +1,7 @@
 import { getModDatabase } from '#lib/helpers/api/get-mod-database';
 import type { ModFromDatabase } from '#lib/helpers/api/get-mod-database';
 import { modFromDatabase } from '#lib/helpers/api/mod-from-database';
+import { fallbackImageUrl } from '#lib/helpers/constants';
 
 export interface Mod extends ModFromDatabase {
 	imageUrl: string | null;
@@ -9,6 +10,9 @@ export interface Mod extends ModFromDatabase {
 	formattedInstallCountWithRequired: string;
 	rawContentUrl: string | null;
 }
+
+export const getModPreviewImageUrl = (mod: Mod) =>
+	mod.openGraphImageUrl ?? mod.imageUrl ?? fallbackImageUrl;
 
 let cachedModList: Mod[] | undefined;
 

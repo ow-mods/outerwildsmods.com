@@ -7,7 +7,7 @@
 	import Comments from '#lib/components/comments.svelte';
 	import { sortModList } from '#lib/helpers/mod-sorting';
 	import NavigationMod from '#lib/components/navigation-mod.svelte';
-	import type { Mod } from '#lib/helpers/api/get-mod-list';
+	import { getModPreviewImageUrl, type Mod } from '#lib/helpers/api/get-mod-list';
 	import type { HeadingStructure } from '#lib/helpers/api/get-mod-readme';
 	import TableOfContents from '#lib/components/table-of-contents.svelte';
 
@@ -50,7 +50,7 @@
 <PageContainer
 	title={mod.name}
 	description="{mod.description} (by {mod.authorDisplay ?? mod.author})"
-	imageUrl={mod.openGraphImageUrl ?? mod.imageUrl}
+	imageUrl={getModPreviewImageUrl(mod)}
 	imageWidth={listedImageSize.width}
 	imageHeight={listedImageSize.height}
 >

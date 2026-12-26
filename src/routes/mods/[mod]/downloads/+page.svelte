@@ -5,7 +5,7 @@
 	import DownloadsChart from '#lib/components/downloads-chart/downloads-chart.svelte';
 	import type { PageData } from './$types';
 	import { listedImageSize } from '#lib/helpers/constants';
-	import type { Mod } from '#lib/helpers/api/get-mod-list';
+	import { getModPreviewImageUrl, type Mod } from '#lib/helpers/api/get-mod-list';
 
 	interface Props {
 		data: PageData;
@@ -43,7 +43,7 @@
 <PageContainer
 	title="{mod.name} - Downloads Chart - Outer Wilds Mods"
 	description="Download history graph for the Outer Wilds Mod '{mod.name}'"
-	imageUrl={mod.openGraphImageUrl ?? mod.imageUrl}
+	imageUrl={getModPreviewImageUrl(mod)}
 	imageWidth={listedImageSize.width}
 	imageHeight={listedImageSize.height}
 >

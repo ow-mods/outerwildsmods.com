@@ -4,6 +4,7 @@ export const listedImageSize = {
 } as const;
 
 export const websiteUrl = 'https://outerwildsmods.com';
+export const fallbackImageUrl = `${websiteUrl}/images/mod-thumbnail-fallback.png`;
 
 // Some submissions were uploaded slightly after the end date
 // so we add this threshold to include those mods in the jam lists.

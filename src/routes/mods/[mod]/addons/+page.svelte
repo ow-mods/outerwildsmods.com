@@ -4,6 +4,7 @@
 	import ModGrid from '#lib/components/mod-grid/mod-grid.svelte';
 	import PageSection from '#lib/components/page-section/page-section.svelte';
 	import { listedImageSize } from '#lib/helpers/constants';
+	import { getModPreviewImageUrl } from '#lib/helpers/api/get-mod-list';
 	import type { PageData } from './$types';
 
 	interface Props {
@@ -18,7 +19,7 @@
 <PageContainer
 	title="Mods related to {mod.name} - Outer Wilds Mods"
 	description="List of mods related to the Outer Wilds mod '{mod.name}'"
-	imageUrl={mod.openGraphImageUrl ?? mod.imageUrl}
+	imageUrl={getModPreviewImageUrl(mod)}
 	imageWidth={listedImageSize.width}
 	imageHeight={listedImageSize.height}
 >

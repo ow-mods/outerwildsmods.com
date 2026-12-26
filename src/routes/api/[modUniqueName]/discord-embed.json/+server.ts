@@ -1,5 +1,5 @@
 import { error, json, type RequestHandler } from '@sveltejs/kit';
-import { getModList, type Mod } from '#lib/helpers/api/get-mod-list';
+import { getModList, getModPreviewImageUrl, type Mod } from '#lib/helpers/api/get-mod-list';
 import { websiteUrl } from '#lib/helpers/constants';
 
 const maxPayloadBytes = 3000;
@@ -8,7 +8,7 @@ const encoder = new TextEncoder();
 const byteLength = (text: string) => encoder.encode(text).length;
 
 const buildComponent = (mod: Mod, description: string) => {
-	const bannerUrl = mod.openGraphImageUrl ?? mod.imageUrl;
+	const bannerUrl = getModPreviewImageUrl(mod);
 	const modUrl = `${websiteUrl}/mods/${mod.slug}/`;
 
 	return {
@@ -22,7 +22,7 @@ const buildComponent = (mod: Mod, description: string) => {
 
 			{ type: 10, content: description },
 
-			...(bannerUrl ? [{ type: 12, items: [{ media: { url: bannerUrl } }] }] : []),
+			{ type: 12, items: [{ media: { url: bannerUrl } }] },
 
 			{ type: 10, content: `-# <:github:1085179483784499260> [Source Code](${mod.repo})` },
 		],

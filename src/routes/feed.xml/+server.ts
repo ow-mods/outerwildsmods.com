@@ -1,5 +1,5 @@
 import { getModList, type Mod } from '#lib/helpers/api/get-mod-list';
-import { thumbnailUrlBase, websiteUrl } from '#lib/helpers/constants';
+import { fallbackImageUrl, thumbnailUrlBase, websiteUrl } from '#lib/helpers/constants';
 import { sortOrders } from '#lib/helpers/mod-sorting';
 
 export const GET = async () => {
@@ -60,12 +60,10 @@ function renderModRelease(mod: Mod) {
 				)} (${escapeXml(new Date(mod.firstReleaseDate).toDateString())}) &#10145; ${escapeXml(
 					mod.description
 				)}
-        ${
-					mod.thumbnail.main
-						? `<br></br>
-            <img src="${escapeXml(`${thumbnailUrlBase}/${mod.thumbnail.main}`)}">`
-						: ''
-				}</li>`;
+        <br></br>
+        <img src="${escapeXml(
+					mod.thumbnail.main ? `${thumbnailUrlBase}/${mod.thumbnail.main}` : fallbackImageUrl
+				)}"></li>`;
 }
 
 function weeklyModsRelease(mods: Mod[]) {
