@@ -1,6 +1,7 @@
 import { error, json, type RequestHandler } from '@sveltejs/kit';
 import { getModList, getModPreviewImageUrl, type Mod } from '#lib/helpers/api/get-mod-list';
 import { websiteUrl } from '#lib/helpers/constants';
+import { getModAuthorIcon } from '#lib/helpers/get-mod-author-icon';
 
 const maxPayloadBytes = 3000;
 
@@ -17,7 +18,7 @@ const buildComponent = (mod: Mod, description: string) => {
 		components: [
 			{
 				type: 10,
-				content: `# <:owmods:1586409965697110016> [${mod.name}](${modUrl})\n-# *by ${mod.authorDisplay ?? mod.author}*`,
+				content: `# <:owmods:1586409965697110016> [${mod.name}](${modUrl})\n-# *${getModAuthorIcon(mod)} ${mod.authorDisplay ?? mod.author}*`,
 			},
 
 			{ type: 10, content: description },
