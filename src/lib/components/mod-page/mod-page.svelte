@@ -10,7 +10,6 @@
 	import type { Mod } from '#lib/helpers/api/get-mod-list';
 	import type { HeadingStructure } from '#lib/helpers/api/get-mod-readme';
 	import TableOfContents from '#lib/components/table-of-contents.svelte';
-	import { getDiscordEmbedJson } from '#lib/helpers/discord-embed.ts';
 
 	interface Props {
 		mod: Mod;
@@ -46,7 +45,6 @@
 	imageUrl={mod.openGraphImageUrl ?? mod.imageUrl}
 	imageWidth={listedImageSize.width}
 	imageHeight={listedImageSize.height}
-	discordEmbedJson={getDiscordEmbedJson(mod)}
 >
 	<div class="hidden md:flex gap-2 mb-4 justify-between items-center min-w-0">
 		<NavigationMod mod={previousMod} alpha={mod.alpha} isLeft={true} />
