@@ -3,14 +3,13 @@
 	import ModInfo from '#lib/components/mod-info/mod-info.svelte';
 	import ModReadme from '#lib/components/mod-readme/mod-readme.svelte';
 	import RelatedMods from '#lib/components/mod-info/related-mods.svelte';
-	import { listedImageSize } from '#lib/helpers/constants';
+	import { listedImageSize, websiteUrl } from '#lib/helpers/constants';
 	import Comments from '#lib/components/comments.svelte';
 	import { sortModList } from '#lib/helpers/mod-sorting';
 	import NavigationMod from '#lib/components/navigation-mod.svelte';
 	import type { Mod } from '#lib/helpers/api/get-mod-list';
 	import type { HeadingStructure } from '#lib/helpers/api/get-mod-readme';
 	import TableOfContents from '#lib/components/table-of-contents.svelte';
-	import { getDiscordEmbedJson } from '#lib/helpers/discord-embed.ts';
 
 	interface Props {
 		mod: Mod;
@@ -40,13 +39,20 @@
 	);
 </script>
 
+<svelte:head>
+	<link
+		rel="discord:component-embed"
+		type="application/json"
+		href={`${websiteUrl}/api/${mod.uniqueName}/discord-embed.json`}
+	/>
+</svelte:head>
+
 <PageContainer
 	title={mod.name}
 	description="{mod.description} (by {mod.authorDisplay ?? mod.author})"
 	imageUrl={mod.openGraphImageUrl ?? mod.imageUrl}
 	imageWidth={listedImageSize.width}
 	imageHeight={listedImageSize.height}
-	discordEmbedJson={getDiscordEmbedJson(mod)}
 >
 	<div class="hidden md:flex gap-2 mb-4 justify-between items-center min-w-0">
 		<NavigationMod mod={previousMod} alpha={mod.alpha} isLeft={true} />
