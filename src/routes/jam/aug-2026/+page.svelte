@@ -8,6 +8,7 @@
 	import type { PageData } from './$types';
 	import PageSectionImage from '#lib/components/page-section/page-section-image.svelte';
 	import ModGrid from '#lib/components/mod-grid/mod-grid.svelte';
+	import { sortModList } from '#lib/helpers/mod-sorting';
 	import JamCredits from '../jam-credits.svelte';
 	import JamWinnerBlock from '../jam-winner-block.svelte';
 	import ModCard from '#lib/components/mod-grid/mod-card.svelte';
@@ -239,7 +240,7 @@
 			<b>Something went wrong, I guess nobody entered the jam! Womp womp!</b>
 		</div>
 		{/if}
-		<ModGrid mods={jamMods} allowFiltering={false} defaultSortOrder="leastDownloaded" />
+		<ModGrid mods={sortModList(jamMods, 'leastDownloaded')} />
 	</PageSection>
 	<PageSection title="Credits" id="credits" isNarrow>
 		<JamCredits {organizers} {judges} {donators} />
@@ -278,7 +279,7 @@
 	</PageSection>
 	{#if !jamIsOver && jamMods.length != 0}
 	<PageSection title="Submissions So Far" id="submissions">
-		<ModGrid mods={jamMods} allowFiltering={false} defaultSortOrder="leastDownloaded" />
+		<ModGrid mods={sortModList(jamMods, 'leastDownloaded')} />
 	</PageSection>
 	{/if}
 	<PageSection title="Theme" id="theme" isNarrow>

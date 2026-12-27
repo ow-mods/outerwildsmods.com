@@ -81,7 +81,7 @@ export const sortModList = (
 	count = 0,
 	excludeMods: Mod[] = []
 ) => {
-	const sortedList = modList
+	const sortedList = [...modList]
 		.sort(sortOrders[sortOrder].compareFunction)
 		.filter((mod) => !excludeMods.find((excludedMod) => mod.uniqueName == excludedMod.uniqueName));
 	if (count > 0) {

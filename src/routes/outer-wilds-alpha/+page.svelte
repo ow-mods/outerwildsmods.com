@@ -5,7 +5,7 @@
 	import PageSectionDescription from '#lib/components/page-section/page-section-description.svelte';
 	import PageSectionImage from '#lib/components/page-section/page-section-image.svelte';
 	import PageSection from '#lib/components/page-section/page-section.svelte';
-	import ModGrid from '#lib/components/mod-grid/mod-grid.svelte';
+	import ModBrowser from '#lib/components/mod-browser.svelte';
 	import type { PageData } from './$types';
 	import { websiteUrl } from '#lib/helpers/constants';
 
@@ -61,6 +61,6 @@
 			Alpha version of Outer Wilds. To install mods with it, go to the legacy manager settings and change
 			the "Game version to use" setting.
 		</p>
-		<ModGrid {mods} {tagList} />
+		<ModBrowser {mods} {tagList} />
 	</PageSection>
 </PageContainer>

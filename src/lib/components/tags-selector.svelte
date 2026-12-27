@@ -1,6 +1,6 @@
 <script lang="ts">
 	import HorizontalLine from './line/horizontal-line.svelte';
-	import type { TagStates } from './mod-grid/mod-grid.svelte';
+	import type { TagStates } from '#lib/helpers/get-mod-tags';
 
 	interface Props {
 		tagStates: TagStates;
@@ -14,11 +14,13 @@
 </script>
 
 <div class="flex flex-col gap-1 w-full">
-	<div class="flex items-center gap-2 mt-1">
-		<HorizontalLine />
-		<span>Tags</span>
-		<HorizontalLine />
-	</div>
+	{#if tags.length > 0}
+		<div class="flex items-center gap-2 mt-1">
+			<HorizontalLine />
+			<span>Tags</span>
+			<HorizontalLine />
+		</div>
+	{/if}
 	{#each tags as tag}
 		{@const selected = tagStates[tag]}
 		<div class="relative group w-full">

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ModGrid from '#lib/components/mod-grid/mod-grid.svelte';
+	import ModBrowser from '#lib/components/mod-browser.svelte';
 	import PageContainer from '#lib/components/page-container.svelte';
 	import PageSection from '#lib/components/page-section/page-section.svelte';
 	import { websiteUrl } from '#lib/helpers/constants';
@@ -24,5 +24,5 @@
 	imageHeight={256}
 	maxWidthClass="max-w-[1260px]"
 >
-	<ModGrid {mods} {tagList} />
+	<ModBrowser {mods} {tagList} />
 </PageContainer>

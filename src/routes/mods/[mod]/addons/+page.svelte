@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PageContainer from '#lib/components/page-container.svelte';
 	import ModCard from '#lib/components/mod-grid/mod-card.svelte';
-	import ModGrid from '#lib/components/mod-grid/mod-grid.svelte';
+	import ModBrowser from '#lib/components/mod-browser.svelte';
 	import PageSection from '#lib/components/page-section/page-section.svelte';
 	import { listedImageSize } from '#lib/helpers/constants';
 	import { getModPreviewImageUrl } from '#lib/helpers/api/get-mod-list';
@@ -26,6 +26,6 @@
 >
 	<ModCard {mod} />
 	<PageSection title="Mods related to {mod.name}" id="related-mods-{mod.uniqueName}">
-		<ModGrid mods={relatedMods} />
+		<ModBrowser mods={relatedMods} />
 	</PageSection>
 </PageContainer>

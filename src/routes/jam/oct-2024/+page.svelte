@@ -8,6 +8,7 @@
 	import type { PageData } from './$types';
 	import PageSectionImage from '#lib/components/page-section/page-section-image.svelte';
 	import ModGrid from '#lib/components/mod-grid/mod-grid.svelte';
+	import { sortModList } from '#lib/helpers/mod-sorting';
 	import JamCredits from '../jam-credits.svelte';
 	import JamWinnerBlock from '../jam-winner-block.svelte';
 	import ModCard from '#lib/components/mod-grid/mod-card.svelte';
@@ -214,7 +215,7 @@
 	</PageSection>
 	<PageSection title="All Submissions" id="submissions">
 		<p>This jam had a total of {jamMods.length} submissions. This is all of them!</p>
-		<ModGrid mods={jamMods} allowFiltering={false} defaultSortOrder="leastDownloaded" />
+		<ModGrid mods={sortModList(jamMods, 'leastDownloaded')} />
 	</PageSection>
 	<PageSection title="Original Jam Page" id="ow-jam-original" isNarrow>
 		<p>

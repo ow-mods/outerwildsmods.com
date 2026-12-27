@@ -2,6 +2,10 @@ import type { Mod } from '#lib/helpers/api/get-mod-list';
 
 export const modTagParamName = 'tag' as const;
 export const modExcludeTagParamName = 'exclude-tag' as const;
+export const DLC_TAG = 'requires-dlc';
+
+export type TagState = 'included' | 'excluded' | undefined;
+export type TagStates = Record<string, TagState>;
 
 export const getModTags = (modList: Mod[]) => {
 	const tags: Set<string> = new Set(['untagged']);

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import DiscordLink from '#lib/components/discord-link.svelte';
 	import ModGrid from '#lib/components/mod-grid/mod-grid.svelte';
+	import { sortModList } from '#lib/helpers/mod-sorting';
 	import PageContainer from '#lib/components/page-container.svelte';
 	import PageSection from '#lib/components/page-section/page-section.svelte';
 	import { jamTimestampThreshold, websiteUrl } from '#lib/helpers/constants';
@@ -124,7 +125,7 @@
 	</PageSection>
 	<PageSection title="All Submissions" id="submissions">
 		<p>This jam had a total of {jamMods.length} submissions. This is all of them!</p>
-		<ModGrid mods={jamMods} allowFiltering={false} defaultSortOrder="leastDownloaded" />
+		<ModGrid mods={sortModList(jamMods, 'leastDownloaded')} />
 	</PageSection>
 	<PageSection title="Credits" id="credits" isNarrow>
 		<JamCredits {organizers} {judges} {donators} />
